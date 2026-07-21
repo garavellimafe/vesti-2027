@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organizador Fuvest 2027</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="hero-panel">
+        <span class="eyebrow">Organizador de estudos Fuvest 2027</span>
+        <h1>Estudo bonito, organizado e pronto para crescer com você.</h1>
+        <p>
+          Marque cada tópico quando estiver seguro do conteúdo. O progresso fica salvo no navegador e também pode ser exportado para um arquivo JSON, para você guardar, importar depois e restaurar exatamente o seu avanço.
+        </p>
+        <div class="hero-meta">
+          <div class="meta-chip"><strong id="overallPercent">0%</strong> concluído no total</div>
+          <div class="meta-chip"><strong id="doneCount">0</strong> tópicos dominados</div>
+          <div class="meta-chip"><strong id="subjectCount">0</strong> matérias organizadas</div>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="summary-grid">
+          <div class="summary-card">
+            <span class="summary-label">Matérias</span>
+            <div class="summary-value" id="summarySubjects">0</div>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">Tópicos</span>
+            <div class="summary-value" id="summaryTopics">0</div>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">Concluídos</span>
+            <div class="summary-value" id="summaryDone">0</div>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">Restantes</span>
+            <div class="summary-value" id="summaryLeft">0</div>
+          </div>
+        </div>
+        <p class="hint">
+          Cada área tem sua cor própria para facilitar a navegação visual. O arquivo exportado guarda apenas seu progresso, então você pode mover, arquivar e restaurar seu estudo sem depender de servidor.
+        </p>
+      </aside>
+    </section>
+
+    <section class="toolbar" aria-label="Ferramentas de progresso">
+      <div class="toolbar-group">
+        <button class="button secondary" id="exportBtn" type="button">Exportar progresso</button>
+        <label class="button secondary button-file" for="importInput">
+          Importar progresso
+          <input id="importInput" type="file" accept="application/json" />
+        </label>
+        <button class="button danger" id="resetBtn" type="button">Limpar tudo</button>
+      </div>
+      <div class="hint">Dica: você pode editar, salvar e depois trazer o arquivo de volta para continuar exatamente de onde parou.</div>
+    </section>
+
+    <section class="subjects" id="subjects" aria-label="Matérias e tópicos"></section>
+    <p class="footer-note">
+      Este organizador foi pensado para funcionar offline, sem backend. O progresso também fica salvo automaticamente no seu navegador, e o arquivo exportado serve como backup manual do seu planejamento.
+    </p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
